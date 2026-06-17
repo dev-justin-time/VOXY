@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Nexus Engine | Edu Archive (Dark Ice Edition)</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500&amp;family=Noto+Serif:wght@700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #050505;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #00f2ff;
+            border-radius: 10px;
+        }
+        .frosted-glass {
+            background: rgba(10, 26, 32, 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(0, 242, 255, 0.2);
+        }
+        .neon-path {
+            filter: drop-shadow(0 0 8px rgba(0, 242, 255, 0.8));
+        }
+        .ice-glow {
+            box-shadow: inset 0 0 15px rgba(0, 242, 255, 0.2);
+        }
+        @keyframes flow {
+            from { stroke-dashoffset: 100; }
+            to { stroke-dashoffset: 0; }
+        }
+        .animate-flow {
+            stroke-dasharray: 10;
+            animation: flow 5s linear infinite;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "outline": "#849495",
+                        "on-tertiary-fixed-variant": "#454747",
+                        "inverse-on-surface": "#313030",
+                        "primary-fixed": "#74f5ff",
+                        "on-surface-variant": "#b9cacb",
+                        "surface-bright": "#3a3939",
+                        "error-container": "#93000a",
+                        "secondary": "#b8c9d1",
+                        "on-primary": "#00363a",
+                        "tertiary-container": "#dbdbdb",
+                        "surface-variant": "#353534",
+                        "tertiary-fixed-dim": "#c6c6c7",
+                        "inverse-surface": "#e5e2e1",
+                        "on-background": "#e5e2e1",
+                        "on-secondary-fixed": "#0e1e24",
+                        "surface-dim": "#131313",
+                        "on-error": "#690005",
+                        "secondary-container": "#3c4b52",
+                        "on-tertiary": "#2f3131",
+                        "inverse-primary": "#00696f",
+                        "on-error-container": "#ffdad6",
+                        "on-tertiary-fixed": "#1a1c1c",
+                        "tertiary-fixed": "#e2e2e2",
+                        "on-secondary": "#233339",
+                        "on-primary-fixed": "#002022",
+                        "surface-tint": "#00dbe7",
+                        "on-secondary-container": "#aabbc3",
+                        "surface-container-lowest": "#0e0e0e",
+                        "on-tertiary-container": "#5e6060",
+                        "surface-container-highest": "#353534",
+                        "secondary-fixed-dim": "#b8c9d1",
+                        "outline-variant": "#3a494b",
+                        "on-primary-fixed-variant": "#004f54",
+                        "surface": "#131313",
+                        "primary-container": "#00f2ff",
+                        "on-surface": "#e5e2e1",
+                        "primary-fixed-dim": "#00dbe7",
+                        "secondary-fixed": "#d4e5ee",
+                        "surface-container-high": "#2a2a2a",
+                        "on-secondary-fixed-variant": "#3a4950",
+                        "primary": "#e1fdff",
+                        "tertiary": "#f7f8f8",
+                        "surface-container-low": "#1c1b1b",
+                        "error": "#ffb4ab",
+                        "on-primary-container": "#006a71",
+                        "surface-container": "#201f1f",
+                        "background": "#131313"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "section-gap": "64px",
+                        "container-padding": "24px",
+                        "unit": "4px",
+                        "gutter": "16px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Noto Serif"],
+                        "headline-xl": ["Noto Serif"],
+                        "headline-lg": ["Noto Serif"],
+                        "body-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "label-md": ["JetBrains Mono"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "700"}],
+                        "headline-xl": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "label-md": ["14px", {"lineHeight": "1.2", "letterSpacing": "0.1em", "fontWeight": "500"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface font-body-md overflow-x-hidden selection:bg-primary-container selection:text-on-primary-container">
+<!-- Top Navigation Bar -->
+<header class="fixed top-0 w-full z-50 bg-background/80 backdrop-blur-xl border-b border-primary/20 drop-shadow-[0_0_10px_rgba(0,242,255,0.15)] flex justify-between items-center px-container-padding py-4 max-w-full transition-all duration-300 ease-in-out">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary-container" data-icon="terminal">terminal</span>
+<h1 class="font-headline-md text-headline-md text-primary-container drop-shadow-[0_0_15px_rgba(0,242,255,0.6)]">ENGINE_CORE_v1.0</h1>
+</div>
+<div class="flex items-center gap-6">
+<nav class="hidden md:flex gap-8 items-center">
+<a class="font-label-md text-label-md text-primary-container hover:text-primary-fixed transition-colors" href="#">DIAGNOSTICS</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary-fixed transition-colors" href="#">ARCHIVE</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary-fixed transition-colors" href="#">LOGS</a>
+</nav>
+<span class="material-symbols-outlined text-on-surface-variant hover:text-primary-fixed cursor-pointer transition-colors" data-icon="settings_input_component">settings_input_component</span>
+</div>
+</header>
+<!-- Main Canvas -->
+<main class="relative pt-32 pb-40 min-h-screen px-container-padding max-w-[1200px] mx-auto">
+<!-- Atmospheric Background Element -->
+<div class="fixed inset-0 pointer-events-none z-0">
+<div class="absolute top-1/4 left-1/4 w-[500px] h-[500px] bg-primary/5 rounded-full blur-[120px]"></div>
+<div class="absolute bottom-1/4 right-1/4 w-[400px] h-[400px] bg-primary-container/5 rounded-full blur-[100px]"></div>
+</div>
+<!-- Hero Section -->
+<section class="relative z-10 mb-section-gap">
+<div class="flex flex-col gap-4">
+<span class="font-label-md text-label-md text-primary-container tracking-[0.2em]">KNOWLEDGE REPOSITORY</span>
+<h2 class="font-headline-xl text-headline-xl text-white max-w-3xl leading-tight">CHRONOLOGICAL DOCUMENTATION OF HUMAN INTELLECT</h2>
+<div class="w-24 h-1 bg-primary-container drop-shadow-[0_0_10px_rgba(0,242,255,0.8)]"></div>
+</div>
+</section>
+<!-- Timeline Path Component -->
+<section class="relative z-10 py-12">
+<!-- Neon Path SVG -->
+<div class="absolute left-[50%] -translate-x-1/2 top-0 bottom-0 w-1 hidden md:block">
+<svg class="h-full w-2 neon-path" preserveaspectratio="none">
+<line class="animate-flow" stroke="#00f2ff" stroke-width="2" x1="1" x2="1" y1="0" y2="100%"></line>
+</svg>
+</div>
+<!-- Timeline Items -->
+<div class="flex flex-col gap-24 relative">
+<!-- 1924 Entry -->
+<div class="flex flex-col md:flex-row items-center gap-8 md:gap-0">
+<div class="flex-1 md:pr-20 text-center md:text-right">
+<div class="frosted-glass p-8 rounded-xl ice-glow group hover:border-primary/50 transition-all duration-500">
+<div class="flex justify-center md:justify-end mb-4">
+<span class="material-symbols-outlined text-primary-container text-4xl" data-icon="menu_book">menu_book</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-primary-container mb-2">The Foundation Manuscript</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Original archival entry detailing the structural integrity of early computational logic and pedagogical storage.</p>
+</div>
+</div>
+<div class="z-20">
+<button class="bg-primary-container text-on-primary font-label-md text-label-md px-6 py-2 rounded-full drop-shadow-[0_0_15px_rgba(0,242,255,0.5)] active:scale-95 transition-transform">1924</button>
+</div>
+<div class="flex-1 md:pl-20 hidden md:block">
+<div class="h-[200px] w-full rounded-xl overflow-hidden border border-primary/10">
+<img class="w-full h-full object-cover opacity-60 hover:opacity-100 transition-opacity duration-700" data-alt="A vintage, detailed close-up of a hand-written scientific journal with complex mathematical diagrams and faded ink. The lighting is dramatic and moody, with a cold cyan tint that aligns with a cyber-scholarly aesthetic. The background is a deep, obsidian black, suggesting the document is preserved in a high-tech digital vault." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDRS-MjsQojjMi414ZyURgVpb46MWvevtAeEdCdR-0AvhtlD8uzmuSSE-oXpaB7H_LT2Kl0ifpXVNTi6s6i3VqP7TgydcbxeboWwgxQNpcrig26Avlel5Ay5wUyCjJ9M-FOfc6Rw94NL0PFS_BnENjj5YNXBb-rmFiAnXKyrWAmzV7nKRKPhtmmwmt0eA7GrBVy72LU7k7DfdjQ2HaGvb1YnQZ2rhnhvmBmLCElK50-61noui2fjSw9_hTyXn8z6u4gajuNQF0D3yY"/>
+</div>
+</div>
+</div>
+<!-- 1958 Entry -->
+<div class="flex flex-col md:flex-row-reverse items-center gap-8 md:gap-0">
+<div class="flex-1 md:pl-20 text-center md:text-left">
+<div class="frosted-glass p-8 rounded-xl ice-glow group hover:border-primary/50 transition-all duration-500">
+<div class="flex justify-center md:justify-start mb-4">
+<span class="material-symbols-outlined text-primary-container text-4xl" data-icon="memory">memory</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-primary-container mb-2">Transistor Evolution</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">The archival shift from paper-based knowledge to silicon-based retrieval systems during the first digital revolution.</p>
+</div>
+</div>
+<div class="z-20">
+<button class="bg-primary-container text-on-primary font-label-md text-label-md px-6 py-2 rounded-full drop-shadow-[0_0_15px_rgba(0,242,255,0.5)] active:scale-95 transition-transform">1958</button>
+</div>
+<div class="flex-1 md:pr-20 hidden md:block">
+<div class="h-[200px] w-full rounded-xl overflow-hidden border border-primary/10">
+<img class="w-full h-full object-cover opacity-60 hover:opacity-100 transition-opacity duration-700" data-alt="A macro photograph of a retro circuit board with glowing components and intricate pathways. The image is stylized with deep black shadows and vibrant neon cyan highlights, creating a tech-noir atmosphere. Every detail of the motherboard is crisp, emphasizing the transition from analog to digital preservation in a futuristic archive setting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDxsoyXr5AZSoPtlXIyXAv_zCwkTW2ub4lcULB3h_vJfAJCUbkGRWUW5SJ5P_dJSxziDkXHQ1J1ccH99-oDxcuSH07KlRFu8BtkeaKJGSd4j1wC9X9eRBYEL3BAtHJXydK_mBu7ciuZUHRgi2uEI6V55yXBWkmSGdF6vif-GEX6FD30ydjxInKUNzBaWIjTWrF4fpTHmYxMm5OwWdOGWxM0-N-tl5fq_XEAFMTl-66qW6kYXbNAusH_NN5pTMsR-dkMhVOBctBgv5k"/>
+</div>
+</div>
+</div>
+<!-- 2024 Entry -->
+<div class="flex flex-col md:flex-row items-center gap-8 md:gap-0">
+<div class="flex-1 md:pr-20 text-center md:text-right">
+<div class="frosted-glass p-8 rounded-xl ice-glow group hover:border-primary/50 transition-all duration-500">
+<div class="flex justify-center md:justify-end mb-4">
+<span class="material-symbols-outlined text-primary-container text-4xl" data-icon="auto_awesome">auto_awesome</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-primary-container mb-2">Neural Synthesis</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Current implementation of AI-driven knowledge synthesis, bridging the gap between human intuition and machine precision.</p>
+</div>
+</div>
+<div class="z-20">
+<button class="bg-primary-container text-on-primary font-label-md text-label-md px-6 py-2 rounded-full drop-shadow-[0_0_15px_rgba(0,242,255,0.5)] active:scale-95 transition-transform">2024</button>
+</div>
+<div class="flex-1 md:pl-20 hidden md:block">
+<div class="h-[200px] w-full rounded-xl overflow-hidden border border-primary/10">
+<img class="w-full h-full object-cover opacity-60 hover:opacity-100 transition-opacity duration-700" data-alt="A breathtaking visualization of a neural network made of light, suspended in a dark, ethereal space. Glowing filaments of electric blue and neon cyan connect shimmering nodes, representing advanced AI intelligence. The aesthetic is clean and futuristic, using deep blacks and high-contrast light to simulate a cybernetic scholarly environment of the future." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBCM4bgRdF1Bic8u3Ny4_rINgmNppBniB8Uh7wC6uGQSfzu1Lq3GQrI1j9dtq94z51CO4WEXq0xG-kszPR4pTBhlluPqNwPFaAZIUHed_E45qE_OpABhIX-9mt9R2yPzAxADUkMFzdhPeBGxJvewCeUCVbuhlSrFn-pdF1-htYGATVgilzBNruNCoPf2b3NwSK0mIq-reUrpASCqLJbOiNzDgEuw6MpzvJs82cucMlB3ZiYvc9H4kaUk30gc-Kg8o-l2zybiJp6a1k"/>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Bento Grid Insights -->
+<section class="mt-section-gap relative z-10">
+<h2 class="font-headline-lg text-headline-lg text-white mb-8 border-l-4 border-primary-container pl-6">Archive Statistics</h2>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="frosted-glass p-8 rounded-xl ice-glow md:col-span-2">
+<div class="flex justify-between items-start mb-6">
+<span class="font-label-md text-label-md text-primary-container">DATA FLOW VELOCITY</span>
+<span class="material-symbols-outlined text-primary-container" data-icon="query_stats">query_stats</span>
+</div>
+<div class="h-32 w-full flex items-end gap-1">
+<div class="bg-primary-container/20 w-full h-[30%]"></div>
+<div class="bg-primary-container/30 w-full h-[50%]"></div>
+<div class="bg-primary-container/40 w-full h-[40%]"></div>
+<div class="bg-primary-container/60 w-full h-[70%]"></div>
+<div class="bg-primary-container/80 w-full h-[90%] drop-shadow-[0_0_8px_rgba(0,242,255,0.6)]"></div>
+<div class="bg-primary-container w-full h-[100%] drop-shadow-[0_0_12px_rgba(0,242,255,0.8)]"></div>
+</div>
+</div>
+<div class="frosted-glass p-8 rounded-xl ice-glow flex flex-col justify-between">
+<span class="material-symbols-outlined text-primary-container text-4xl" data-icon="cloud_download">cloud_download</span>
+<div>
+<div class="font-headline-xl text-headline-xl text-white">4.2 PB</div>
+<div class="font-label-md text-label-md text-on-surface-variant">TOTAL INDEXED CONTENT</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 w-full z-50 bg-secondary-container/60 backdrop-blur-lg border-t border-primary/20 drop-shadow-[0_-5px_15px_rgba(0,242,255,0.1)] rounded-t-full flex justify-around items-center h-20 px-gutter w-full md:hidden">
+<div class="flex flex-col items-center justify-center text-outline-variant hover:text-primary-fixed transition-colors active:scale-95 duration-200">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span class="font-label-md text-label-md">DIAGNOSTICS</span>
+</div>
+<div class="flex flex-col items-center justify-center text-primary-container bg-primary/10 rounded-full px-4 py-1 border border-primary/30 drop-shadow-[0_0_12px_rgba(0,242,255,0.5)] active:scale-95 transition-all duration-200">
+<span class="material-symbols-outlined" data-icon="speed" style="font-variation-settings: 'FILL' 1;">speed</span>
+<span class="font-label-md text-label-md">THRUST</span>
+</div>
+<div class="flex flex-col items-center justify-center text-outline-variant hover:text-primary-fixed transition-colors active:scale-95 duration-200">
+<span class="material-symbols-outlined" data-icon="ac_unit">ac_unit</span>
+<span class="font-label-md text-label-md">COOLANT</span>
+</div>
+<div class="flex flex-col items-center justify-center text-outline-variant hover:text-primary-fixed transition-colors active:scale-95 duration-200">
+<span class="material-symbols-outlined" data-icon="memory">memory</span>
+<span class="font-label-md text-label-md">SYSTEMS</span>
+</div>
+</nav>
+<!-- Micro-interaction Script -->
+<script>
+        document.querySelectorAll('.frosted-glass').forEach(card => {
+            card.addEventListener('mousemove', e => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                card.style.setProperty('--mouse-x', `${x}px`);
+                card.style.setProperty('--mouse-y', `${y}px`);
+                card.style.background = `radial-gradient(400px circle at ${x}px ${y}px, rgba(0, 242, 255, 0.05), rgba(10, 26, 32, 0.6))`;
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.background = `rgba(10, 26, 32, 0.6)`;
+            });
+        });
+    </script>
+</body></html>

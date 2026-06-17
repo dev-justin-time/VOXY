@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Nexus Engine | Voxel Lab</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,700;1,400;1,700&amp;family=Inter:wght@400;500;600&amp;family=Public+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary": "#6d5e00",
+                        "on-tertiary": "#ffffff",
+                        "secondary-container": "#dfe3e8",
+                        "on-error-container": "#93000a",
+                        "error": "#ba1a1a",
+                        "surface-tint": "#2259bf",
+                        "secondary-fixed-dim": "#c2c7cc",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary-fixed": "#001946",
+                        "primary-fixed-dim": "#b1c5ff",
+                        "surface-variant": "#e3e2e3",
+                        "tertiary-container": "#bfab49",
+                        "secondary": "#5a5f63",
+                        "tertiary-fixed-dim": "#dcc661",
+                        "outline": "#737784",
+                        "surface-container-low": "#f5f3f4",
+                        "inverse-on-surface": "#f2f0f1",
+                        "on-tertiary-container": "#4a3f00",
+                        "on-secondary-container": "#606569",
+                        "on-background": "#1b1c1d",
+                        "secondary-fixed": "#dfe3e8",
+                        "on-tertiary-fixed": "#211b00",
+                        "tertiary-fixed": "#f9e37a",
+                        "primary": "#094cb2",
+                        "on-primary-container": "#e7ebff",
+                        "inverse-surface": "#303031",
+                        "outline-variant": "#c3c6d5",
+                        "on-surface": "#1b1c1d",
+                        "surface-dim": "#dbdadb",
+                        "background": "#faf9fa",
+                        "primary-fixed": "#d9e2ff",
+                        "on-primary": "#ffffff",
+                        "surface-container": "#efedee",
+                        "on-error": "#ffffff",
+                        "inverse-primary": "#b1c5ff",
+                        "on-surface-variant": "#434653",
+                        "on-secondary": "#ffffff",
+                        "surface": "#faf9fa",
+                        "primary-container": "#3366cc",
+                        "surface-container-highest": "#e3e2e3",
+                        "surface-bright": "#faf9fa",
+                        "on-primary-fixed-variant": "#00419d",
+                        "surface-container-high": "#e9e8e9",
+                        "error-container": "#ffdad6",
+                        "on-secondary-fixed": "#171c20",
+                        "on-secondary-fixed-variant": "#42474b",
+                        "on-tertiary-fixed-variant": "#524600"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Noto Serif"],
+                        "display": ["Noto Serif"],
+                        "body": ["Inter"],
+                        "label": ["Public Sans"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            overscroll-behavior: none;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        .primary-gradient {
+            background: linear-gradient(135deg, #094cb2, #3366cc);
+        }
+        /* Hide scrollbars for clean mobile feel */
+        ::-webkit-scrollbar { display: none; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface flex flex-col h-screen w-full overflow-hidden">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-surface-bright/80 backdrop-blur-xl flex items-center justify-between px-6 py-4">
+<div class="flex items-center gap-4 active:opacity-70 transition-opacity">
+<span class="material-symbols-outlined text-primary" data-icon="menu">menu</span>
+</div>
+<h1 class="font-headline font-bold text-primary italic text-2xl tracking-tight">Nexus Engine</h1>
+<div class="w-10 h-10 rounded-full bg-surface-container-high overflow-hidden active:opacity-70 transition-opacity">
+<img alt="User Profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDopZegU4T_fgdzBLUSJSsrKGW4sWALhsOEWBwQXKTF6EeuMhY8YiwwrUlvsgqfKsEnlaj6bBzCMChYacFjGBvH1If6dB9iNaInz-BlQgzVKlvf_KlYVMFwC7TWNo1htex-a77JCh7Ijrp7GnmKYIURfTz9VytfmQi6KDRkk27RQxvpC3lNIePWqRPjm0qpL0ijtiXlMNbiTXmL-zk1Wan8Hqzwuh0tmy-lKhu8hUHSaJw4hNhNvuf8cxtNRrjLRcb5tjighPUZ0Io"/>
+</div>
+</header>
+<!-- Main Content / Viewport Area -->
+<main class="relative flex-grow flex flex-col pt-16 pb-24 overflow-hidden">
+<!-- Viewport Background (3D Scene) -->
+<div class="absolute inset-0 z-0">
+<!-- STITCH_THREEJS_START:ANIMATION_2 class="absolute inset-0 w-full h-full" -->
+<div class="absolute inset-0 w-full h-full" style="display:block;">
+<script src="https://ajax.googleapis.com/ajax/libs/threejs/r125/three.min.js"></script>
+<div id="threejs-container-ANIMATION_2" style="width:100%;height:100%"></div>
+<script>
+(function() {
+  const container = document.getElementById('threejs-container-ANIMATION_2');
+  const devicePixelRatio = window.devicePixelRatio || 1;
+  const width = container.clientWidth || window.innerWidth;
+const height = container.clientHeight || window.innerHeight;
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(75, width / height, 0.1, 1000);
+camera.position.set(5, 5, 10);
+camera.lookAt(0, 0, 0);
+
+const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+renderer.setSize(width, height);
+renderer.setPixelRatio(window.devicePixelRatio);
+container.appendChild(renderer.domElement);
+
+const ambientLight = new THREE.AmbientLight(0xffffff, 0.6);
+scene.add(ambientLight);
+
+const directionalLight = new THREE.DirectionalLight(0xffffff, 0.8);
+directionalLight.position.set(10, 20, 10);
+scene.add(directionalLight);
+
+const creatures = new THREE.Group();
+scene.add(creatures);
+
+const colors = [0x3366cc, 0xcc3366, 0x33cc66, 0x6633cc, 0xcc6633];
+
+function createCreature() {
+    const creature = new THREE.Group();
+    const color = colors[Math.floor(Math.random() * colors.length)];
+    const material = new THREE.MeshPhongMaterial({ color: color });
+    const geometry = new THREE.BoxGeometry(1, 1, 1);
+
+    // Body
+    const body = new THREE.Mesh(geometry, material);
+    creature.add(body);
+
+    // Random Voxel Growth
+    for (let i = 0; i < 15; i++) {
+        const part = new THREE.Mesh(geometry, material);
+        part.position.set(
+            Math.round(Math.random() * 2 - 1),
+            Math.round(Math.random() * 2 - 1),
+            Math.round(Math.random() * 2 - 1)
+        );
+        creature.add(part);
+    }
+
+    creature.position.set(
+        (Math.random() - 0.5) * 8,
+        (Math.random() - 0.5) * 4,
+        (Math.random() - 0.5) * 4
+    );
+    
+    creature.userData = {
+        rotationSpeed: Math.random() * 0.02,
+        floatSpeed: Math.random() * 0.005,
+        floatOffset: Math.random() * Math.PI * 2
+    };
+
+    return creature;
+}
+
+function spawn() {
+    for (let i = 0; i < 3; i++) {
+        creatures.add(createCreature());
+    }
+}
+
+function clear() {
+    while(creatures.children.length > 0){ 
+        creatures.remove(creatures.children[0]); 
+    }
+}
+
+window.spawnVoxels = spawn;
+window.clearVoxels = clear;
+
+// Initial spawn
+spawn();
+
+function animate() {
+    requestAnimationFrame(animate);
+    
+    const time = Date.now() * 0.001;
+    
+    creatures.children.forEach(c => {
+        c.rotation.y += c.userData.rotationSpeed;
+        c.position.y += Math.sin(time + c.userData.floatOffset) * c.userData.floatSpeed;
+    });
+
+    renderer.render(scene, camera);
+}
+
+window.addEventListener('resize', () => {
+    const w = container.clientWidth || window.innerWidth;
+    const h = container.clientHeight || window.innerHeight;
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+    renderer.setSize(w, h);
+});
+
+animate();
+})();
+</script>
+</div>
+<!-- STITCH_THREEJS_END:ANIMATION_2 -->
+<!-- Vignette Overlay for Depth -->
+<div class="absolute inset-0 pointer-events-none bg-radial-gradient from-transparent to-black/10"></div>
+</div>
+<!-- Editorial Content Layer -->
+<div class="relative z-10 px-6 pt-12 pointer-events-none">
+<div class="max-w-sm">
+<span class="font-label text-xs uppercase tracking-widest text-tertiary mb-2 block">Current Active Workspace</span>
+<h2 class="font-headline text-4xl text-on-surface leading-tight">Voxel Lab</h2>
+<p class="font-body text-sm text-on-surface-variant mt-4 leading-relaxed max-w-[240px]">
+                    Experiment with creature geometry and voxel densities in our premium generative environment.
+                </p>
+</div>
+</div>
+<!-- Creature Controls - Docked Control Panel -->
+<div class="absolute bottom-32 left-0 w-full px-6 z-20">
+<div class="glass-panel p-6 rounded-xl shadow-2xl shadow-on-surface/5 flex flex-col gap-4 border border-outline-variant/15">
+<div class="flex justify-between items-end mb-2">
+<div>
+<h3 class="font-headline text-lg text-on-surface">Creature Controls</h3>
+<p class="font-label text-[10px] uppercase text-on-surface-variant/60 tracking-wider">Engine Console v4.2</p>
+</div>
+<span class="material-symbols-outlined text-primary-container" data-icon="pets">pets</span>
+</div>
+<div class="flex flex-col gap-3">
+<button class="primary-gradient text-white py-4 rounded-full font-label text-sm font-semibold flex items-center justify-center gap-3 shadow-lg shadow-primary/20 active:scale-95 transition-transform duration-200" onclick="window.spawnVoxels()">
+<span class="material-symbols-outlined text-base" data-icon="add_box">add_box</span>
+                        Spawn 3 Creatures
+                    </button>
+<button class="bg-surface-container-high text-primary py-4 rounded-full font-label text-sm font-semibold flex items-center justify-center gap-3 active:scale-95 transition-transform duration-200" onclick="window.clearVoxels()">
+<span class="material-symbols-outlined text-base" data-icon="delete_sweep">delete_sweep</span>
+                        Clear Scene
+                    </button>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full flex justify-around items-center px-4 pb-6 pt-2 bg-surface-container-lowest/90 backdrop-blur-md z-50 rounded-t-xl shadow-[0_-4px_24px_rgba(0,0,0,0.04)]">
+<a class="flex flex-col items-center justify-center text-on-secondary-fixed-variant hover:bg-surface-variant/50 transition-all scale-95 active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="view_in_ar">view_in_ar</span>
+<span class="font-label text-[10px] uppercase tracking-widest">Viewport</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-secondary-fixed-variant hover:bg-surface-variant/50 transition-all scale-95 active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="database">database</span>
+<span class="font-label text-[10px] uppercase tracking-widest">Library</span>
+</a>
+<a class="flex flex-col items-center justify-center text-primary font-bold bg-primary-container/20 rounded-full px-4 py-1 scale-95 active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="biotech">biotech</span>
+<span class="font-label text-[10px] uppercase tracking-widest">Lab</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-secondary-fixed-variant hover:bg-surface-variant/50 transition-all scale-95 active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="history_edu">history_edu</span>
+<span class="font-label text-[10px] uppercase tracking-widest">Archive</span>
+</a>
+</nav>
+<script>
+        // Mocking the engine functions as requested
+        window.spawnVoxels = function() {
+            console.log("Nexus Engine: Spawning 3 voxel entities...");
+            // Visual feedback
+            const btn = event.currentTarget;
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<span class="material-symbols-outlined animate-spin" data-icon="refresh">refresh</span> Spawning...';
+            setTimeout(() => {
+                btn.innerHTML = originalText;
+            }, 800);
+        };
+
+        window.clearVoxels = function() {
+            console.log("Nexus Engine: Clearing all voxel entities from buffer.");
+            // Visual feedback
+            const btn = event.currentTarget;
+            const originalText = btn.innerHTML;
+            btn.style.opacity = "0.5";
+            setTimeout(() => {
+                btn.style.opacity = "1";
+            }, 300);
+        };
+
+        // Micro-interaction for the viewport
+        document.addEventListener('touchstart', (e) => {
+            // Subtle feedback if user touches background
+            if(e.target.tagName === 'THREEJS-SCENE') {
+                console.log('Interacting with 3D Canvas');
+            }
+        });
+    </script>
+</body></html>

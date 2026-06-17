@@ -1,0 +1,20 @@
+{
+  "name": "nexus-engine-clone",
+  "version": "1.0.0",
+  "description": "A production-ready, browser-based 3D engine clone.",
+  "main": "app.js",
+  "type": "module",
+  "scripts": {
+    "dev": "npx serve -p 8000",
+    "format": "prettier --write \"**/*.{js,html,css,json}\"",
+    "lint": "eslint \"**/*.js\""
+  },
+  "keywords": ["three.js", "webgl", "rigging", "mocap"],
+  "author": "Nexus Engine Dev Team",
+  "license": "MIT",
+  "devDependencies": {
+    "eslint": "^8.56.0",
+    "prettier": "^3.2.4",
+    "serve": "^14.2.1"
+  }
+}

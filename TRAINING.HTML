@@ -1,0 +1,56 @@
+<!-- FILE: training.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Nexus Engine | Training</title>
+    <link rel="stylesheet" href="ui.css">
+</head>
+<body>
+    <nav class="top-nav">
+        <div class="brand">NEXUS ENGINE <span class="sub">TRAINING</span></div>
+        <div class="nav-links">
+            <a href="index.html">Editor</a>
+            <a href="rigging.html">Rigging</a>
+            <a href="vox.html">Voxel Lab</a>
+            <a href="mocap.html">Mocap Suite</a>
+            <a href="training.html" class="active">Training</a>
+        </div>
+    </nav>
+    <main class="training-layout">
+        <div class="presentation-container">
+            <div class="slide active" id="slide-1">
+                <h1 class="anim-fade-up">Welcome to Nexus Engine</h1>
+                <p class="anim-fade-up delay-1">A production-ready, browser-based 3D pipeline.</p>
+                <div class="anim-bounce delay-2">🚀</div>
+            </div>
+            <div class="slide" id="slide-2">
+                <h1 class="anim-slide-in">Advanced Rigging</h1>
+                <ul class="anim-fade-up delay-1">
+                    <li>Procedural Biped & Quadruped Skeletons</li>
+                    <li>Subdivided Skinned Meshes with Weight Painting</li>
+                    <li>Real-time Bone Helper Toggles</li>
+                </ul>
+            </div>
+            <div class="slide" id="slide-3">
+                <h1 class="anim-zoom-in">Animation Director</h1>
+                <p class="anim-fade-up delay-1">Define motion with precision:</p>
+                <code class="anim-typewriter delay-2">scene_loc | Id_move | bone_name | point_xyz | steps | time</code>
+            </div>
+            <div class="slide" id="slide-4">
+                <h1 class="anim-fade-up">Local Mocap Suite</h1>
+                <p class="anim-fade-up delay-1">100% client-side video-to-skeleton extraction using MediaPipe.</p>
+                <p class="anim-fade-up delay-2">No data leaves your machine.</p>
+            </div>
+        </div>
+        <div class="presentation-controls">
+            <button id="btn-prev-slide">← Previous</button>
+            <span id="slide-counter">1 / 4</span>
+            <button id="btn-next-slide">Next →</button>
+            <button id="btn-auto-play">Auto Play</button>
+        </div>
+    </main>
+    <script type="module" src="src/training_presentation.js"></script>
+</body>
+</html>

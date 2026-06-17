@@ -1,0 +1,63 @@
+{
+  "name": "nexus-engine-clone",
+  "version": "1.0.0",
+  "description": "A production-ready, browser-based 3D engine clone featuring advanced rigging, animation direction, dense point clouds, and local standalone video mocap.",
+  "main": "app.js",
+  "type": "module",
+  "scripts": {
+    "start": "npx http-server -p 0 -c-1 --cors",
+    "dev": "npx http-server -p 0 -c-1 --cors",
+    "format": "prettier --write \"**/*.{js,html,css,json}\"",
+    "lint": "eslint \"**/*.js\"",
+    "lint:fix": "eslint \"**/*.js\" --fix",
+    "check": "npm run lint && npm run format"
+  },
+  "keywords": [
+    "three.js",
+    "webgl",
+    "rigging",
+    "animation",
+    "mocap",
+    "mediapipe",
+    "3d-engine",
+    "point-cloud"
+  ],
+  "author": "Nexus Engine Dev Team",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=9.0.0"
+  },
+  "devDependencies": {
+    "eslint": "^8.56.0",
+    "eslint-config-prettier": "^9.1.0",
+    "http-server": "^14.1.1",
+    "prettier": "^3.2.4"
+  },
+  "prettier": {
+    "semi": true,
+    "trailingComma": "es5",
+    "singleQuote": true,
+    "printWidth": 100,
+    "tabWidth": 2
+  },
+  "eslintConfig": {
+    "env": {
+      "browser": true,
+      "es2022": true,
+      "node": true
+    },
+    "extends": [
+      "eslint:recommended",
+      "prettier"
+    ],
+    "parserOptions": {
+      "ecmaVersion": "latest",
+      "sourceType": "module"
+    },
+    "rules": {
+      "no-unused-vars": "warn",
+      "no-console": "off"
+    }
+  }
+}

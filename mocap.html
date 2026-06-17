@@ -1,0 +1,41 @@
+<!-- FILE: mocap.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Nexus Engine | Mocap Suite</title>
+    <link rel="stylesheet" href="ui.css">
+    <!-- MediaPipe Dependencies for Local Standalone Mocap -->
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/pose/pose.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+</head>
+<body>
+    <nav class="top-nav">
+        <div class="brand">NEXUS ENGINE <span class="sub">MOCAP SUITE</span></div>
+        <div class="nav-links">
+            <a href="index.html">Editor</a>
+            <a href="rigging.html">Rigging</a>
+            <a href="vox.html">Voxel Lab</a>
+            <a href="mocap.html" class="active">Mocap Suite</a>
+            <a href="training.html">Training</a>
+        </div>
+    </nav>
+    <main class="editor-layout">
+        <aside class="sidebar">
+            <h3>Local Video Mocap</h3>
+            <input type="file" id="mocap-video-input" accept="video/*">
+            <button id="btn-process-mocap">Process Video</button>
+            <button id="btn-apply-to-rig">Apply to Active Rig</button>
+            <pre id="mocap-output" class="output-console">Status: Idle</pre>
+        </aside>
+        <div class="viewport mocap-viewport">
+            <video id="input-video" style="display:none;" playsinline></video>
+            <canvas id="mocap-canvas"></canvas>
+            <div id="canvas-container" class="viewport-overlay"></div>
+       8div>
+    </main>
+    <script type="module" src="app.js"></script>
+    <script type="module" src="src/mocap_processor.js"></script>
+</body>
+</html>

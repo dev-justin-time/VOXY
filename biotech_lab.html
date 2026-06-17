@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Nexus Engine | Biotech Lab (Dark Ice Edition)</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&amp;family=Noto+Serif:wght@700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "outline": "#849495",
+                    "on-tertiary-fixed-variant": "#454747",
+                    "inverse-on-surface": "#313030",
+                    "primary-fixed": "#74f5ff",
+                    "on-surface-variant": "#b9cacb",
+                    "surface-bright": "#3a3939",
+                    "error-container": "#93000a",
+                    "secondary": "#b8c9d1",
+                    "on-primary": "#00363a",
+                    "tertiary-container": "#dbdbdb",
+                    "surface-variant": "#353534",
+                    "tertiary-fixed-dim": "#c6c6c7",
+                    "inverse-surface": "#e5e2e1",
+                    "on-background": "#e5e2e1",
+                    "on-secondary-fixed": "#0e1e24",
+                    "surface-dim": "#131313",
+                    "on-error": "#690005",
+                    "secondary-container": "#3c4b52",
+                    "on-tertiary": "#2f3131",
+                    "inverse-primary": "#00696f",
+                    "on-error-container": "#ffdad6",
+                    "on-tertiary-fixed": "#1a1c1c",
+                    "tertiary-fixed": "#e2e2e2",
+                    "on-secondary": "#233339",
+                    "on-primary-fixed": "#002022",
+                    "surface-tint": "#00dbe7",
+                    "on-secondary-container": "#aabbc3",
+                    "surface-container-lowest": "#0e0e0e",
+                    "on-tertiary-container": "#5e6060",
+                    "surface-container-highest": "#353534",
+                    "secondary-fixed-dim": "#b8c9d1",
+                    "outline-variant": "#3a494b",
+                    "on-primary-fixed-variant": "#004f54",
+                    "surface": "#131313",
+                    "primary-container": "#00f2ff",
+                    "on-surface": "#e5e2e1",
+                    "primary-fixed-dim": "#00dbe7",
+                    "secondary-fixed": "#d4e5ee",
+                    "surface-container-high": "#2a2a2a",
+                    "on-secondary-fixed-variant": "#3a4950",
+                    "primary": "#e1fdff",
+                    "tertiary": "#f7f8f8",
+                    "surface-container-low": "#1c1b1b",
+                    "error": "#ffb4ab",
+                    "on-primary-container": "#006a71",
+                    "surface-container": "#201f1f",
+                    "background": "#131313"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "section-gap": "64px",
+                    "container-padding": "24px",
+                    "unit": "4px",
+                    "gutter": "16px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Noto Serif"],
+                    "headline-xl": ["Noto Serif"],
+                    "headline-lg": ["Noto Serif"],
+                    "body-lg": ["Inter"],
+                    "body-md": ["Inter"],
+                    "label-md": ["JetBrains Mono"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #050505;
+            color: #e5e2e1;
+            overflow-x: hidden;
+        }
+        .frosted-pane {
+            background: rgba(10, 26, 32, 0.6);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(0, 242, 255, 0.15);
+        }
+        .ice-glow {
+            text-shadow: 0 0 15px rgba(0, 242, 255, 0.6);
+        }
+        .cyan-progress-bar {
+            background: linear-gradient(90deg, #00f2ff, #006a71);
+            box-shadow: 0 0 10px rgba(0, 242, 255, 0.5);
+        }
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #050505;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #00f2ff;
+            border-radius: 2px;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        .active-glow {
+            box-shadow: inset 0 0 12px rgba(0, 242, 255, 0.2);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="font-body-md text-on-surface">
+<!-- Top Navigation Bar -->
+<header class="fixed top-0 w-full z-50 bg-background/80 backdrop-blur-xl border-b border-primary/20 flex justify-between items-center px-container-padding py-4 drop-shadow-[0_0_10px_rgba(0,242,255,0.15)] transition-all duration-300 ease-in-out">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary-container" style="font-variation-settings: 'FILL' 1;">terminal</span>
+<h1 class="font-headline-md text-headline-md text-primary-container drop-shadow-[0_0_15px_rgba(0,242,255,0.6)] tracking-tight">ENGINE_CORE_v1.0</h1>
+</div>
+<div class="hidden md:flex items-center gap-8">
+<nav class="flex gap-6">
+<a class="font-label-md text-label-md text-primary-container hover:text-primary-fixed hover:drop-shadow-[0_0_8px_rgba(0,242,255,0.4)] transition-all" href="#">TERMINAL</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary-fixed hover:drop-shadow-[0_0_8px_rgba(0,242,255,0.4)] transition-all" href="#">SIMULATION</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary-fixed hover:drop-shadow-[0_0_8px_rgba(0,242,255,0.4)] transition-all" href="#">ARCHIVE</a>
+</nav>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary-fixed transition-all">settings_input_component</button>
+</div>
+</header>
+<main class="pt-24 pb-32 px-container-padding max-w-[1200px] mx-auto space-y-section-gap">
+<!-- Hero Status & Simulation Section -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-start">
+<!-- Left: Lab Controls -->
+<div class="lg:col-span-8 frosted-pane p-8 rounded-lg relative overflow-hidden">
+<div class="absolute top-0 left-0 w-1 h-full bg-primary-container"></div>
+<div class="flex justify-between items-start mb-8">
+<div>
+<h2 class="font-headline-lg text-headline-lg ice-glow text-primary mb-2">BIOTECH_SEQUENCER_01</h2>
+<p class="font-label-md text-label-md text-on-surface-variant tracking-widest">PHASE: CRYO-SYNTHESIS ACTIVE</p>
+</div>
+<div class="flex items-center gap-4">
+<span class="inline-block w-3 h-3 rounded-full bg-primary-container animate-pulse shadow-[0_0_8px_#00f2ff]"></span>
+<span class="font-label-md text-label-md text-primary-container">SYNCED</span>
+</div>
+</div>
+<!-- Simulation Visualizer (Placeholder for dynamic animation or asset) -->
+<div class="h-80 w-full mb-8 relative rounded-lg bg-surface-container-lowest border border-outline-variant flex items-center justify-center group overflow-hidden">
+
+<div class="relative z-10 text-center">
+<span class="material-symbols-outlined text-6xl text-primary-container/40 group-hover:scale-110 transition-transform duration-500">biotech</span>
+<p class="font-label-md text-label-md text-outline mt-4">REAL-TIME MOLECULAR MAP</p>
+</div>
+<!-- UI Overlays for Sim -->
+<div class="absolute bottom-4 left-4 font-label-md text-[10px] text-primary-container/60 space-y-1">
+<div>COORD_X: 192.44</div>
+<div>COORD_Y: 882.10</div>
+<div>COORD_Z: 004.92</div>
+</div>
+</div>
+<!-- Control Grid -->
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+<div class="p-4 bg-surface-container-high border border-outline-variant hover:border-primary-container transition-colors group cursor-pointer">
+<p class="font-label-md text-[10px] text-outline mb-2">TEMP_CONTROL</p>
+<p class="font-headline-md text-primary-container">-192.4°C</p>
+</div>
+<div class="p-4 bg-surface-container-high border border-outline-variant hover:border-primary-container transition-colors group cursor-pointer">
+<p class="font-label-md text-[10px] text-outline mb-2">PRESSURE</p>
+<p class="font-headline-md text-primary-container">0.02 ATM</p>
+</div>
+<div class="p-4 bg-surface-container-high border border-outline-variant hover:border-primary-container transition-colors group cursor-pointer">
+<p class="font-label-md text-[10px] text-outline mb-2">PH_BALANCE</p>
+<p class="font-headline-md text-primary-container">7.42 pH</p>
+</div>
+<div class="p-4 bg-surface-container-high border border-outline-variant hover:border-primary-container transition-colors group cursor-pointer">
+<p class="font-label-md text-[10px] text-outline mb-2">STABILITY</p>
+<p class="font-headline-md text-primary-container">99.9%</p>
+</div>
+</div>
+</div>
+<!-- Right: Real-time Data Feed -->
+<div class="lg:col-span-4 space-y-4">
+<div class="frosted-pane p-6 rounded-lg">
+<h3 class="font-headline-md text-headline-md ice-glow mb-4">LOG_MONITOR</h3>
+<div class="h-64 overflow-y-auto space-y-3 font-label-md text-[12px]">
+<div class="flex gap-2 text-primary-container/80">
+<span>[14:02:11]</span>
+<span>INITIATING GENE_SLICE_V4</span>
+</div>
+<div class="flex gap-2 text-on-surface-variant">
+<span>[14:02:45]</span>
+<span>BUFFER_OVERFLOW_DETECTED</span>
+</div>
+<div class="flex gap-2 text-primary-container/80">
+<span>[14:03:02]</span>
+<span>RECALIBRATING_CYCLES...</span>
+</div>
+<div class="flex gap-2 text-secondary">
+<span>[14:04:15]</span>
+<span>CRYO_STASIS_CONFIRMED</span>
+</div>
+<div class="flex gap-2 text-primary-container/80">
+<span>[14:05:00]</span>
+<span>UPDATING ARCHIVAL CORE...</span>
+</div>
+</div>
+</div>
+<div class="frosted-pane p-6 rounded-lg flex flex-col justify-between aspect-square">
+<div class="flex justify-between items-center">
+<span class="material-symbols-outlined text-primary-container">ac_unit</span>
+<span class="font-label-md text-primary-container">COOLANT_ACTIVE</span>
+</div>
+<div class="space-y-4">
+<div class="flex justify-between font-label-md text-on-surface">
+<span>RESERVOIR_A</span>
+<span>82%</span>
+</div>
+<div class="w-full bg-outline-variant h-1 rounded-full overflow-hidden">
+<div class="cyan-progress-bar h-full w-[82%]"></div>
+</div>
+</div>
+<button class="w-full py-3 border border-primary-container text-primary-container font-label-md hover:bg-primary/10 transition-all drop-shadow-[0_0_8px_rgba(0,242,255,0.2)]">
+                        EMERGENCY_VENT
+                    </button>
+</div>
+</div>
+</section>
+<!-- Archival Research Grid -->
+<section class="space-y-8">
+<div class="flex items-center gap-4">
+<h2 class="font-headline-lg text-headline-lg ice-glow text-primary">ARCHIVAL_VAULT</h2>
+<div class="h-[1px] flex-grow bg-gradient-to-r from-primary/40 to-transparent"></div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<!-- Research Card 1 -->
+<div class="group relative frosted-pane p-1 rounded-lg transition-transform hover:-translate-y-1 duration-300">
+<div class="aspect-video w-full mb-4 bg-surface-container-high rounded overflow-hidden">
+<img class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700 opacity-60 group-hover:opacity-100" data-alt="A high-contrast laboratory image showing a sophisticated gene sequencing machine glowing with vibrant neon cyan light in a dark obsidian room. The atmosphere is clinical and futuristic, with frosted glass surfaces and cold blue reflections. Floating digital data streams and molecular structures are visible in the background, creating a sense of advanced biotech research. The lighting is focused and dramatic, emphasizing the precision of the technology." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDrNiNq_euxvCtZDnlO2xo5Zvx3B0DkXx-Grww0xfr_hCWjw12T-DESJH5P8JQoiGLZgB1FO8nBGDUvHhZpTpV9xXO-V1rQu1J_E2mISGhZfilRe_F-u7DxgXfgwr_jWZNUDhFzj2d324m1Ivr7K1j1M4bZpr1sw8cSIAQCa3UEFzt8eEp2CVQ6Sz6_TJF4kw869lU2-F5tc_iR7ov8AkTOSIvEky3NwFi_9pEpogmcZ5f_Ih1Eaqjruzveh5ISqYBvd5rsw6U76gg"/>
+</div>
+<div class="px-5 pb-6">
+<span class="font-label-md text-[10px] text-primary-container border border-primary-container/30 px-2 py-0.5 rounded">INDEX_0A</span>
+<h4 class="font-headline-md text-on-surface mt-3 mb-2">NEURAL_MAPPING_PROT</h4>
+<p class="font-body-md text-on-surface-variant text-sm line-clamp-2">Extraction and preservation protocols for high-fidelity neural synapses under cryo-stable conditions.</p>
+<div class="mt-6 flex justify-between items-center">
+<span class="font-label-md text-[11px] text-outline">v4.2.1-SYN</span>
+<button class="material-symbols-outlined text-primary-container hover:scale-125 transition-transform">arrow_right_alt</button>
+</div>
+</div>
+</div>
+<!-- Research Card 2 -->
+<div class="group relative frosted-pane p-1 rounded-lg transition-transform hover:-translate-y-1 duration-300">
+<div class="aspect-video w-full mb-4 bg-surface-container-high rounded overflow-hidden">
+<img class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700 opacity-60 group-hover:opacity-100" data-alt="Intricate microscopic view of a synthetic cellular structure illuminated from within by a cold neon cyan glow. The structure appears as a complex lattice of ice-like crystals and organic filaments. The surrounding environment is a deep, velvety obsidian black, creating extreme contrast. The mood is one of profound scientific discovery and artificial elegance, typical of a high-tech subterranean biotech sanctuary." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAytQHU089VXHqqoieAk9cdr86dZSrKH-sdgE70mNc3aXuM8qpiCnyq1oCA2tFlqqCgS449ch1xZWi4riSZ1tnEzHWPgfu49DM3UCgifQeTQDmOQNMS3kh5OI9pHGMra9B7daBdv9gWRsSjw7DC8_BEdX8ST4dRqRegvWV7jvsWge218oDAK4kVCQuuUZIgbhxIU3qV2peVASE5wZBfQnH7_TbsSq9rH82dRoDFefdBASGosBvbiLVaobDQAB4Oi_8BJPUsLV3FUWQ"/>
+</div>
+<div class="px-5 pb-6">
+<span class="font-label-md text-[10px] text-primary-container border border-primary-container/30 px-2 py-0.5 rounded">INDEX_0B</span>
+<h4 class="font-headline-md text-on-surface mt-3 mb-2">CRYSTAL_LATTICE_V3</h4>
+<p class="font-body-md text-on-surface-variant text-sm line-clamp-2">Observations on structural integrity of synthetic ice-lattices at near-zero Kelvin environments.</p>
+<div class="mt-6 flex justify-between items-center">
+<span class="font-label-md text-[11px] text-outline">v1.0.8-CRYO</span>
+<button class="material-symbols-outlined text-primary-container hover:scale-125 transition-transform">arrow_right_alt</button>
+</div>
+</div>
+</div>
+<!-- Research Card 3 -->
+<div class="group relative frosted-pane p-1 rounded-lg transition-transform hover:-translate-y-1 duration-300">
+<div class="aspect-video w-full mb-4 bg-surface-container-high rounded overflow-hidden">
+<img class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700 opacity-60 group-hover:opacity-100" data-alt="A futuristic digital data vault room with rows of servers glowing with intense neon cyan light. The floor is a polished obsidian that reflects the glowing lines of data. Thin blue lasers trace patterns in the air, representing information transfer. The aesthetic is cold, intellectual, and secure, suggesting a deep-sea or subterranean archive where forbidden knowledge is preserved in a high-tech synthetic ice environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC-R952XNpJWD1vYjewKkyhwjSTKTMgCeRTm-UY4EYVBhjrnmHChpK2sBhmFU0c01QJkvpaOECzg4Qq-55CVZy9raef8iIDxkIp0TElRDZ9aPPVuclFVZzFXB-J_Wl0PFrKEDCAedVBoLMXHWV4sQggF-YG-xn7REMAGp89AXQaVPEWKbG934ei6nwaD0k4RQNg9S0FhWMdTk5RHPZPonx5d_EY-eievlkpJMrYxPQb7c6dz1x9ymbVdiXm05Y17EeAanx3KclVTss"/>
+</div>
+<div class="px-5 pb-6">
+<span class="font-label-md text-[10px] text-primary-container border border-primary-container/30 px-2 py-0.5 rounded">INDEX_0C</span>
+<h4 class="font-headline-md text-on-surface mt-3 mb-2">ARCHIVE_SYNC_CORE</h4>
+<p class="font-body-md text-on-surface-variant text-sm line-clamp-2">Global synchronization logs for distributed biotech nodes across the deep-core network.</p>
+<div class="mt-6 flex justify-between items-center">
+<span class="font-label-md text-[11px] text-outline">v9.1.0-NET</span>
+<button class="material-symbols-outlined text-primary-container hover:scale-125 transition-transform">arrow_right_alt</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 w-full z-50 bg-secondary-container/60 backdrop-blur-lg border-t border-primary/20 rounded-t-full drop-shadow-[0_-5px_15px_rgba(0,242,255,0.1)] flex justify-around items-center h-20 px-gutter md:hidden">
+<a class="flex flex-col items-center justify-center text-primary-container bg-primary/10 rounded-full px-4 py-1 border border-primary/30 drop-shadow-[0_0_12px_rgba(0,242,255,0.5)] active:scale-95 transition-all" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">analytics</span>
+<span class="font-label-md text-[10px]">DIAGNOSTICS</span>
+</a>
+<a class="flex flex-col items-center justify-center text-outline-variant hover:text-primary-fixed transition-colors active:scale-95 transition-all" href="#">
+<span class="material-symbols-outlined">speed</span>
+<span class="font-label-md text-[10px]">THRUST</span>
+</a>
+<a class="flex flex-col items-center justify-center text-outline-variant hover:text-primary-fixed transition-colors active:scale-95 transition-all" href="#">
+<span class="material-symbols-outlined">ac_unit</span>
+<span class="font-label-md text-[10px]">COOLANT</span>
+</a>
+<a class="flex flex-col items-center justify-center text-outline-variant hover:text-primary-fixed transition-colors active:scale-95 transition-all" href="#">
+<span class="material-symbols-outlined">memory</span>
+<span class="font-label-md text-[10px]">SYSTEMS</span>
+</a>
+</nav>
+<script>
+        // Micro-interaction: Subtle glow pulse for data points
+        document.querySelectorAll('.frosted-pane').forEach(pane => {
+            pane.addEventListener('mouseenter', () => {
+                pane.style.borderColor = 'rgba(0, 242, 255, 0.4)';
+                pane.style.boxShadow = '0 0 20px rgba(0, 242, 255, 0.1)';
+            });
+            pane.addEventListener('mouseleave', () => {
+                pane.style.borderColor = 'rgba(0, 242, 255, 0.15)';
+                pane.style.boxShadow = 'none';
+            });
+        });
+
+        // Simulating live data updates
+        setInterval(() => {
+            const tempVal = (-192.4 + (Math.random() * 0.2 - 0.1)).toFixed(1);
+            const controls = document.querySelectorAll('.grid p.font-headline-md');
+            if (controls[0]) controls[0].innerText = `${tempVal}°C`;
+        }, 3000);
+    </script>
+</body></html>

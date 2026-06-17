@@ -1,0 +1,32 @@
+<!-- FILE: vox.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Nexus Engine | Voxel Lab</title>
+    <link rel="stylesheet" href="ui.css">
+</head>
+<body>
+    <nav class="top-nav">
+        <div class="brand">NEXUS ENGINE <span class="sub">VOXEL LAB</span></div>
+        <div class="nav-links">
+            <a href="index.html">Editor</a>
+            <a href="rigging.html">Rigging</a>
+            <a href="vox.html" class="active">Voxel Lab</a>
+            <a href="mocap.html">Mocap Suite</a>
+            <a href="training.html">Training</a>
+        </div>
+    </nav>
+    <main class="editor-layout">
+        <aside class="sidebar">
+            <h3>Voxel Creatures</h3>
+            <button id="btn-spawn-voxels">Spawn 3 Creatures</button>
+            <button id="btn-clear-voxels">Clear Scene</button>
+        </aside>
+        <div id="canvas-container" class="viewport"></div>
+    </main>
+    <script type="module" src="app.js"></script>
+    <script type="module" src="src/vox_ui.js"></script>
+</body>
+</html>

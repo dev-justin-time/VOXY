@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Nexus Engine Training</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;700&family=Inter:wght@400;500;600&family=Public+Sans:wght@300;400;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Noto+Serif:wght@100..900&family=Public+Sans:wght@100..900&display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                "secondary-fixed-dim": "#c2c7cc",
+                "inverse-surface": "#303031",
+                "primary-fixed-dim": "#b1c5ff",
+                "on-surface": "#1b1c1d",
+                "outline": "#737784",
+                "on-primary-container": "#e7ebff",
+                "tertiary-fixed-dim": "#dcc661",
+                "surface-bright": "#faf9fa",
+                "on-tertiary-fixed": "#211b00",
+                "primary-fixed": "#d9e2ff",
+                "on-secondary-fixed-variant": "#42474b",
+                "on-primary-fixed-variant": "#00419d",
+                "tertiary-fixed": "#f9e37a",
+                "on-primary": "#ffffff",
+                "tertiary-container": "#bfab49",
+                "tertiary": "#6d5e00",
+                "secondary-container": "#dfe3e8",
+                "on-tertiary": "#ffffff",
+                "on-error": "#ffffff",
+                "on-error-container": "#93000a",
+                "error": "#ba1a1a",
+                "surface-container-highest": "#e3e2e3",
+                "secondary": "#5a5f63",
+                "surface-variant": "#e3e2e3",
+                "on-background": "#1b1c1d",
+                "surface": "#faf9fa",
+                "on-secondary-fixed": "#171c20",
+                "primary": "#094cb2",
+                "on-surface-variant": "#434653",
+                "inverse-on-surface": "#f2f0f1",
+                "outline-variant": "#c3c6d5",
+                "surface-dim": "#dbdadb",
+                "on-primary-fixed": "#001946",
+                "background": "#faf9fa",
+                "primary-container": "#3366cc",
+                "secondary-fixed": "#dfe3e8",
+                "on-tertiary-fixed-variant": "#524600",
+                "on-tertiary-container": "#4a3f00",
+                "error-container": "#ffdad6",
+                "inverse-primary": "#b1c5ff",
+                "on-secondary-container": "#606569",
+                "surface-container-lowest": "#ffffff",
+                "on-secondary": "#ffffff",
+                "surface-tint": "#2259bf",
+                "surface-container-low": "#f5f3f4",
+                "surface-container-high": "#e9e8e9",
+                "surface-container": "#efedee"
+            },
+            "borderRadius": {
+                "DEFAULT": "0.125rem",
+                "lg": "0.25rem",
+                "xl": "0.5rem",
+                "full": "0.75rem"
+            },
+            "fontFamily": {
+                "headline": ["Noto Serif"],
+                "display": ["Noto Serif"],
+                "body": ["Inter"],
+                "label": ["Public Sans"]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .slide-transition {
+            transition: opacity 0.5s cubic-bezier(0.4, 0, 0.2, 1), transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .slide-hidden {
+            opacity: 0;
+            pointer-events: none;
+            position: absolute;
+            transform: translateY(10px);
+        }
+        .slide-active {
+            opacity: 1;
+            pointer-events: auto;
+            position: relative;
+            transform: translateY(0);
+        }
+        /* Custom scrollbar for Inter body text */
+        .custom-scroll::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scroll::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb {
+            background: #c3c6d5;
+            border-radius: 10px;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface font-body min-h-screen flex flex-col selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopAppBar -->
+<header class="w-full top-0 sticky bg-surface-container-lowest dark:bg-surface-dim shadow-sm z-50">
+<div class="flex justify-between items-center px-8 py-4 w-full max-w-full mx-auto">
+<div class="flex items-center gap-4 cursor-pointer transition-opacity active:opacity-70">
+<span class="material-symbols-outlined text-primary dark:text-primary-fixed-dim">menu_book</span>
+<h1 class="text-2xl font-headline font-bold text-primary dark:text-primary-fixed-dim leading-tight tracking-tight">Nexus Engine Training</h1>
+</div>
+<div class="cursor-pointer transition-opacity active:opacity-70">
+<span class="material-symbols-outlined text-on-surface-variant dark:text-outline-variant">settings</span>
+</div>
+</div>
+</header>
+<!-- Main Canvas -->
+<main class="flex-grow flex flex-col w-full max-w-md mx-auto px-6 py-8 pb-32">
+<!-- Digital Curator Badge -->
+<div class="mb-8 self-start">
+<span class="font-label uppercase tracking-widest text-[10px] bg-tertiary-container/20 text-tertiary px-3 py-1 rounded-full border border-tertiary/10">
+                Module 01 • Core Fundamentals
+            </span>
+</div>
+<!-- Slide Deck Area -->
+<div class="relative min-h-[460px] flex flex-col justify-center" id="slide-deck">
+<!-- Slide 1: Introduction to Nexus -->
+<div class="slide-transition slide-active bg-surface-container-lowest rounded-xl p-8 flex flex-col gap-6 shadow-sm" id="slide-0">
+<div class="aspect-video w-full rounded-lg overflow-hidden bg-surface-dim">
+<img class="w-full h-full object-cover" data-alt="A sophisticated abstract architectural visualization featuring interconnected crystalline structures in shades of deep primary blue and soft white. The scene is bathed in elegant light-mode studio lighting with long, soft shadows and a high-end editorial aesthetic. The composition emphasizes technical precision and modern digital design excellence." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBI7mcvhJO1qmqfaOp5VZI8Z2OT7IkBgRfog0iBAwgr8k2s9rmYb07jZNtfjkkB5vq7sNAKZUQDJRrLcWIv2ZzgYZHrxvnxMKew6lx1Nkjuv7kXwshWopZSH0CEyfCo9RJFCgV83hhs7K4_7xKX-P_0ZXedo0hufMi-5gbY7ITchu0gdQlZKxaH4kdhENQt2ryqt9nCg3x78ile5EU7WpakAslFb1mma9sX2CfDedu8HaS8DxdcobqMxHeoDCO2jySXLX-nUfYaZug"/>
+</div>
+<h2 class="font-headline text-3xl font-bold text-primary">Introduction to Nexus</h2>
+<p class="text-on-surface-variant leading-relaxed font-body italic border-l-2 border-primary/20 pl-4">
+                    "The engine is not a tool; it is a curator of possibilities."
+                </p>
+<p class="text-on-surface-variant leading-relaxed font-body">
+                    Overview of the engine's capabilities, focusing on the seamless integration of procedural generation and high-fidelity rendering.
+                </p>
+</div>
+<!-- Slide 2: Voxel Geometry -->
+<div class="slide-transition slide-hidden bg-surface-container-lowest rounded-xl p-8 flex flex-col gap-6 shadow-sm" id="slide-1">
+<div class="aspect-video w-full rounded-lg overflow-hidden bg-surface-dim">
+<img class="w-full h-full object-cover" data-alt="Intricate geometric voxel structures arranged in a complex anatomical study of a mythical creature. The visual style is archival and scholarly, reminiscent of 19th-century scientific illustrations but rendered with futuristic digital precision. Sunlight streams through a minimalist gallery window, casting sharp, intentional shadows across the ivory-toned surfaces." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDmO-Yjc7bDyK5rJFlwhe4ejwX9GtDEM90DGCtaobyL1Im5aIm_c8ZsOeobjKeB744NvgLAaDRIeuePYBRzpS9LlON8_UOoSvJELJZvRdmaVGE3VlziaXTmk3PGqkLWOsq3x9-B2pm45cSrEiuxnEsb2uUqODChhb6nwDnXB8g008kDbYjYExqZm0BHkc-AYH_RnlRt54CtC_ZQHwdgNchXVU39ox_q_a81wpDZfhpOm0nWYm_D7bTbEFBKjRKcgIqGhkHXmQqBvw4"/>
+</div>
+<h2 class="font-headline text-3xl font-bold text-primary">Voxel Geometry</h2>
+<p class="text-on-surface-variant leading-relaxed font-body italic border-l-2 border-primary/20 pl-4">
+                    "Form follows function, built block by block."
+                </p>
+<p class="text-on-surface-variant leading-relaxed font-body">
+                    Deep dive into creature construction using our patented NexusVoxel™ system for infinite scalability and atomic-level detail.
+                </p>
+</div>
+<!-- Slide 3: Material Science -->
+<div class="slide-transition slide-hidden bg-surface-container-lowest rounded-xl p-8 flex flex-col gap-6 shadow-sm" id="slide-2">
+<div class="aspect-video w-full rounded-lg overflow-hidden bg-surface-dim">
+<img class="w-full h-full object-cover" data-alt="Macro photography of a liquid metallic surface reacting to light, displaying iridescent spectrums of archival gold and nexus blue. The lighting is dramatic and moody, highlighting ultra-realistic textures and microscopic details. The aesthetic is extremely high-end and premium, suggesting cutting-edge texture and lighting science." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCVmw_fqwpobWmn4UMVPsbHcelnkgE9IcasHwM2IOBoKH-pboFlxWMLyQ38Xe1muLybGe_W3fM831yKsnQPKVFzZ6qyds7JlHdL5FSla9QqtSiFisW-7kqOpBVU56_eyfOsr7XZ8lWhBZHdyTFulesugXwnuS1_-uny5pVVtL3vcN3c9lGNkXHHuxQMnX9EVb4lQnTqzItAJ7zjglTpOVQ44vuZZtxtLPAO9o9eXIhPvRoXu6Ndi710uO8Cz4QYVo0jl_QudOXRFQg"/>
+</div>
+<h2 class="font-headline text-3xl font-bold text-primary">Material Science</h2>
+<p class="text-on-surface-variant leading-relaxed font-body italic border-l-2 border-primary/20 pl-4">
+                    "Light is the final layer of truth."
+                </p>
+<p class="text-on-surface-variant leading-relaxed font-body">
+                    Advanced texture and lighting training. Learn to manipulate global illumination and PBR shaders for archival-quality visual fidelity.
+                </p>
+</div>
+<!-- Slide 4: Deployment -->
+<div class="slide-transition slide-hidden bg-surface-container-lowest rounded-xl p-8 flex flex-col gap-6 shadow-sm" id="slide-3">
+<div class="aspect-video w-full rounded-lg overflow-hidden bg-surface-dim">
+<img class="w-full h-full object-cover" data-alt="A minimalist digital portal glowing with soft blue energy, set within a pristine white void. The scene represents the transition from local creation to global metaverse deployment. Elegant, thin lines represent data flow, maintaining a clean, scholarly, and professional digital curator aesthetic with generous whitespace." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBCU7bmOMu0_KcEL4XcQAFYCZybjAVEqNyGXKPTwxLzjx6BVgjYW81r36oWsnzXAl6RuHrhfECyhBywy9j770U-YAPSVrYc7vi1wDqdcsG_P02zK6-NEI0UUrcdy76XLbJY-evBd4X9EZEy2qd-fDx1QlszGs90vL9LMGOwA7IJyJRd2ifdcQ294Y3RXOFxSQwthjEQMEnKg1EeENbZLO1UzjpNtvDhEN6ImK8SP8V5K6HITd2HUb7c9qgeJhXZOzoPaMK717mXqQo"/>
+</div>
+<h2 class="font-headline text-3xl font-bold text-primary">Deployment</h2>
+<p class="text-on-surface-variant leading-relaxed font-body italic border-l-2 border-primary/20 pl-4">
+                    "The journey from local storage to the collective consciousness."
+                </p>
+<p class="text-on-surface-variant leading-relaxed font-body">
+                    Finalizing and exporting for the metaverse. Strategies for optimization across diverse hardware ecosystems without compromising vision.
+                </p>
+</div>
+</div>
+<!-- Slide Navigation Controls -->
+<div class="mt-12 flex flex-col gap-8">
+<div class="flex items-center justify-between">
+<button class="flex items-center justify-center p-3 rounded-full bg-surface-container-high text-on-surface-variant hover:bg-primary-container hover:text-on-primary-container transition-all active:scale-90" id="prevBtn">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<div class="flex flex-col items-center">
+<span class="font-headline text-xl font-bold text-on-surface" id="slideCounter">1 / 4</span>
+<div class="w-16 h-0.5 bg-surface-container-highest mt-2 relative overflow-hidden">
+<div class="absolute left-0 top-0 h-full bg-primary transition-all duration-300" id="progressBar" style="width: 25%"></div>
+</div>
+</div>
+<button class="flex items-center justify-center p-3 rounded-full bg-surface-container-high text-on-surface-variant hover:bg-primary-container hover:text-on-primary-container transition-all active:scale-90" id="nextBtn">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+<!-- Auto Play Toggle -->
+<div class="flex items-center justify-center gap-4 py-4 px-6 bg-surface-container-low rounded-full self-center">
+<span class="font-label uppercase tracking-widest text-[10px] text-on-surface-variant">Auto Play</span>
+<button class="relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none bg-outline-variant/30" id="autoPlayToggle">
+<span aria-hidden="true" class="pointer-events-none inline-block h-5 w-5 translate-x-0 transform rounded-full bg-surface shadow ring-0 transition duration-200 ease-in-out" id="toggleKnob"></span>
+</button>
+</div>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full z-50 rounded-t-xl bg-surface-container-low/80 dark:bg-surface-dim/80 backdrop-blur-xl shadow-[0_-4px_24px_rgba(0,0,0,0.04)]">
+<div class="flex justify-around items-center px-6 pb-4 pt-2">
+<!-- Modules (Active) -->
+<a class="flex flex-col items-center justify-center text-primary dark:text-primary-fixed-dim bg-primary-fixed/20 dark:bg-primary-container/30 rounded-full px-5 py-1 scale-95 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined">auto_stories</span>
+<span class="font-label uppercase tracking-widest text-[10px] mt-1">Modules</span>
+</a>
+<!-- Slides -->
+<a class="flex flex-col items-center justify-center text-on-secondary-container dark:text-secondary-fixed-dim opacity-60 hover:opacity-100 transition-all duration-200 scale-95 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined">layers</span>
+<span class="font-label uppercase tracking-widest text-[10px] mt-1">Slides</span>
+</a>
+<!-- Progress -->
+<a class="flex flex-col items-center justify-center text-on-secondary-container dark:text-secondary-fixed-dim opacity-60 hover:opacity-100 transition-all duration-200 scale-95 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span class="font-label uppercase tracking-widest text-[10px] mt-1">Progress</span>
+</a>
+<!-- Library -->
+<a class="flex flex-col items-center justify-center text-on-secondary-container dark:text-secondary-fixed-dim opacity-60 hover:opacity-100 transition-all duration-200 scale-95 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined">archive</span>
+<span class="font-label uppercase tracking-widest text-[10px] mt-1">Library</span>
+</a>
+</div>
+</nav>
+<script>
+        // Implementation logic for slide deck (src/training_presentation.js)
+        const totalSlides = 4;
+        let currentSlide = 0;
+        let autoPlayInterval = null;
+        let isAutoPlaying = false;
+
+        const slides = [
+            document.getElementById('slide-0'),
+            document.getElementById('slide-1'),
+            document.getElementById('slide-2'),
+            document.getElementById('slide-3')
+        ];
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const slideCounter = document.getElementById('slideCounter');
+        const progressBar = document.getElementById('progressBar');
+        const autoPlayToggle = document.getElementById('autoPlayToggle');
+        const toggleKnob = document.getElementById('toggleKnob');
+
+        function updateUI() {
+            slides.forEach((slide, index) => {
+                if (index === currentSlide) {
+                    slide.classList.remove('slide-hidden');
+                    slide.classList.add('slide-active');
+                } else {
+                    slide.classList.add('slide-hidden');
+                    slide.classList.remove('slide-active');
+                }
+            });
+
+            slideCounter.textContent = `${currentSlide + 1} / ${totalSlides}`;
+            const progress = ((currentSlide + 1) / totalSlides) * 100;
+            progressBar.style.width = `${progress}%`;
+
+            // Disable buttons at boundaries
+            prevBtn.style.opacity = currentSlide === 0 ? '0.3' : '1';
+            prevBtn.disabled = currentSlide === 0;
+            nextBtn.style.opacity = currentSlide === totalSlides - 1 ? '0.3' : '1';
+            nextBtn.disabled = currentSlide === totalSlides - 1;
+        }
+
+        function goToSlide(index) {
+            if (index >= 0 && index < totalSlides) {
+                currentSlide = index;
+                updateUI();
+            } else if (isAutoPlaying && index >= totalSlides) {
+                currentSlide = 0;
+                updateUI();
+            }
+        }
+
+        function toggleAutoPlay() {
+            isAutoPlaying = !isAutoPlaying;
+            if (isAutoPlaying) {
+                autoPlayToggle.classList.remove('bg-outline-variant/30');
+                autoPlayToggle.classList.add('bg-primary');
+                toggleKnob.classList.add('translate-x-5');
+                autoPlayInterval = setInterval(() => {
+                    goToSlide(currentSlide + 1);
+                }, 3000);
+            } else {
+                autoPlayToggle.classList.add('bg-outline-variant/30');
+                autoPlayToggle.classList.remove('bg-primary');
+                toggleKnob.classList.remove('translate-x-5');
+                clearInterval(autoPlayInterval);
+            }
+        }
+
+        prevBtn.addEventListener('click', () => {
+            if (isAutoPlaying) toggleAutoPlay();
+            goToSlide(currentSlide - 1);
+        });
+
+        nextBtn.addEventListener('click', () => {
+            if (isAutoPlaying) toggleAutoPlay();
+            goToSlide(currentSlide + 1);
+        });
+
+        autoPlayToggle.addEventListener('click', toggleAutoPlay);
+
+        // Initialize UI
+        updateUI();
+
+        // Atmospheric micro-interaction for the "archival" feel
+        document.querySelectorAll('.slide-active').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const { left, top, width, height } = card.getBoundingClientRect();
+                const x = (e.clientX - left) / width - 0.5;
+                const y = (e.clientY - top) / height - 0.5;
+                card.style.transform = `perspective(1000px) rotateY(${x * 2}deg) rotateX(${-y * 2}deg) translateY(0)`;
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = `perspective(1000px) rotateY(0) rotateX(0) translateY(0)`;
+            });
+        });
+    </script>
+</body></html>

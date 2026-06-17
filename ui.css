@@ -1,0 +1,67 @@
+/* FILE: ui.css */
+:root {
+    --bg-dark: #121212;
+    --bg-panel: #1e1e1e;
+    --accent: #00bcd4;
+    --accent-hover: #0097a7;
+    --text-main: #e0e0e0;
+    --text-muted: #a0a0a0;
+    --border: #333;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--bg-dark); color: var(--text-main); overflow: hidden; height: 100vh; }
+
+.top-nav { display: flex; justify-content: space-between; align-items: center; padding: 0 1rem; height: 50px; background: var(--bg-panel); border-bottom: 1px solid var(--border); }
+.brand { font-weight: 700; letter-spacing: 1px; color: var(--accent); }
+.brand .sub { color: var(--text-muted); font-weight: 400; font-size: 0.9em; }
+.nav-links a { color: var(--text-muted); text-decoration: none; padding: 0 1rem; height: 50px; line-height: 50px; display: inline-block; transition: 0.2s; }
+.nav-links a:hover, .nav-links a.active { color: var(--accent); border-bottom: 2px solid var(--accent); }
+
+.editor-layout, .training-layout { display: flex; height: calc(100vh - 50px); }
+.sidebar { width: 280px; background: var(--bg-panel); border-right: 1px solid var(--border); padding: 1rem; overflow-y: auto; display: flex; flex-direction: column; gap: 0.5rem; }
+.viewport { flex: 1; position: relative; background: #0a0a0a; }
+.viewport-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; }
+
+button { background: var(--accent); color: #000; border: none; padding: 10px 16px; border-radius: 4px; font-weight: 600; cursor: pointer; transition: 0.2s; min-height: 44px; /* Touch friendly */ }
+button:hover { background: var(--accent-hover); }
+input, select { background: #2a2a2a; border: 1px solid var(--border); color: var(--text-main); padding: 10px; border-radius: 4px; width: 100%; min-height: 44px; }
+hr { border: 0; border-top: 1px solid var(--border); margin: 1rem 0; }
+.bone-list { list-style: none; max-height: 200px; overflow-y: auto; }
+.bone-list li { padding: 8px; background: #2a2a2a; margin-bottom: 4px; border-radius: 4px; font-size: 0.9em; display: flex; justify-content: space-between; }
+.output-console { background: #000; color: #0f0; padding: 10px; font-family: monospace; font-size: 0.8em; border-radius: 4px; white-space: pre-wrap; max-height: 200px; overflow-y: auto; }
+
+/* Mocap Specific */
+.mocap-viewport { display: flex; align-items: center; justify-content: center; position: relative; }
+#mocap-canvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: contain; }
+
+/* Training Presentation Animations */
+.presentation-container { flex: 1; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
+.slide { position: absolute; width: 80%; max-width: 800px; text-align: center; opacity: 0; pointer-events: none; transition: opacity 0.5s ease; }
+.slide.active { opacity: 1; pointer-events: all; }
+.slide h1 { font-size: 3rem; margin-bottom: 1rem; color: var(--accent); }
+.slide p, .slide li { font-size: 1.2rem; color: var(--text-muted); line-height: 1.6; }
+.slide code { display: block; background: #000; padding: 1rem; border-radius: 8px; color: #0f0; margin-top: 1rem; }
+
+.presentation-controls { position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%); display: flex; gap: 1rem; align-items: center; background: var(--bg-panel); padding: 10px 20px; border-radius: 30px; border: 1px solid var(--border); }
+
+/* Keyframe Animations */
+@keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes slideIn { from { opacity: 0; transform: translateX(-50px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes zoomIn { from { opacity: 0; transform: scale(0.8); } to { opacity: 1; transform: scale(1); } }
+@keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-15px); } }
+@keyframes typewriter { from { width: 0; } to { width: 100%; } }
+
+.anim-fade-up { animation: fadeUp 0.8s ease forwards; opacity: 0; }
+.anim-slide-in { animation: slideIn 0.8s ease forwards; opacity: 0; }
+.anim-zoom-in { animation: zoomIn 0.8s ease forwards; opacity: 0; }
+.anim-bounce { animation: bounce 2s infinite; font-size: 3rem; display: inline-block; opacity: 0; animation-fill-mode: forwards; }
+.anim-typewriter { overflow: hidden; white-space: nowrap; animation: typewriter 2s steps(40) forwards; opacity: 0; animation-fill-mode: forwards; width: 0; }
+.delay-1 { animation-delay: 0.3s; }
+.delay-2 { animation-delay: 0.6s; }
+
+@media (max-width: 768px) {
+    .editor-layout { flex-direction: column; }
+    .sidebar { width: 100%; height: 40%; border-right: none; border-bottom: 1px solid var(--border); }
+    .viewport { height: 60%; }
+    .slide h1 { font-size: 2rem; }
+}
